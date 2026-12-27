@@ -3,13 +3,13 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const render = process.argv.includes('--render');
 const parts = {};
-for (const item of ['topics','library','pyq','map']) {
+for (const item of ['topics','library','pyq','map','materials']) {
   parts[item] = render && item === 'library' ? [] : JSON.parse(await read('app/'+item+'.json'));
 }
 const assets = {
   '/': ['text/html; charset=utf-8', await read('app/index.html')],
   '/styles.css': ['text/css; charset=utf-8', await read('app/styles.css')],
-  '/app.js': ['text/javascript; charset=utf-8', (await read('app/supplement.js'))+'\n'+(await read('app/main.js'))],
+  '/app.js': ['text/javascript; charset=utf-8', (await read('app/supplement.js'))+'\n'+(await read('app/main.js'))+'\n'+(await read('app/materials-view.js'))],
   '/seed.js': ['text/javascript; charset=utf-8', 'const SEED = '+JSON.stringify(parts)+';'],
   '/favicon.svg': ['image/svg+xml', await read('app/favicon.svg')]
 };

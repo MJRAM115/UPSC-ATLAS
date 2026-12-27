@@ -51,7 +51,7 @@ const dashboardPapers = [['Prelims GS I',['Prelims GS I','CSAT']],['Mains GS I',
 const paperColors = ['#2d66d4','#477dd3','#149689','#4b83d1','#7966d0','#ab6f20','#8554b8','#27927e'];
 const categories = ['All','Countries','Cities','Rivers','Mountains','Strategic locations','Organisations'];
 const nav = [
- ['Workspace',[['overview','Overview','home'],['syllabus','Master syllabus','book'],['notes','Notes & files','folder'],['revision','Revision','layers'],['current','Current affairs','news']]],
+ ['Workspace',[['overview','Overview','home'],['syllabus','Master syllabus','book'],['notes','Notes & files','folder'],['revision','Revision','layers'],['current','Current affairs','news'],['materials','Study materials','layers']]],
  ['Practice',[['planner','Study planner','calendar'],['answers','Answer writing','pen'],['mocks','Mock tests','test'],['pyq','PYQ analysis','question'],['atlas','Map atlas','globe']]],
  ['Review',[['progress','Progress','chart']]]
 ];
@@ -453,7 +453,7 @@ function mapPractice() {
  '<div class="stat-strip"><span><strong>'+log.length+'</strong> attempts</span><span><strong>'+log.filter(x=>x.correct).length+'</strong> correct</span></div>'+
  (question?'<div class="filters">'+filterSelect('quizQuestion','Choose a map question',list.map((q,i)=>[q.id,(i+1)+'. '+q.title]),question.id)+'</div>':'')+panel;
 }
-const views={overview,syllabus,notes:notesView,revision,current:currentView,planner,answers:answersView,mocks:mocksView,pyq:pyqView,atlas:atlasView,progress:progressView};
+const views={overview,syllabus,notes:notesView,revision,current:currentView,planner,answers:answersView,mocks:mocksView,pyq:pyqView,atlas:atlasView,progress:progressView,materials:materialsView};
 function bindFilterFocus(info) {
  if (!info) return;
  const next=document.querySelector('[data-filter="'+info.key+'"]');
@@ -718,6 +718,7 @@ function runSearch(query) {
  if(query.trim().length<2){result.innerHTML='<p class="summary">Type at least two characters.</p>';return;}
  const match=(...parts)=>includes(query,...parts);
  const pool=[
+   ...(project==='upsc'?['tables','charts','geography','profiles'].flatMap(k=>SEED.materials[k].filter(x=>match(x.title,x.source)).slice(0,3).map(x=>['Study material',x.title,'material-search',x.title,k==='geography'?'geo':k])):[]),
    ...groups().filter(x=>match(x.title,x.domain)).slice(0,5).map(x=>['Topic',x.title,'focus-topic',x.id]),
    ...microList().filter(x=>match(x.title,x.papers)).slice(0,8).map(x=>['Microtopic',x.title,'read-micro',x.id]),
    ...noteList().filter(x=>match(x.title,x.l1,x.l2,x.l3)).slice(0,5).map(x=>['Note',x.title,'read-note',x.id]),
@@ -748,6 +749,9 @@ function setFilter(key,value) {
  render();
 }
 const actions={
+ 'material-map':(key)=>navTo('atlas',project,{q:key}),
+ 'material-quiz':()=>navTo('atlas',project,{tab:'practice'}),
+ 'material-search':(key,sub)=>{closeModal();navTo('materials',project,{q:key,tab:sub});},
  nav:(key)=>navTo(key),project:(key)=>navTo('overview',key),
  'open-paper':(key)=>navTo('syllabus',project,{paper:key}),
  'open-day':(key)=>navTo('planner',project,{date:key}),
