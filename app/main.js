@@ -60,6 +60,7 @@ const rrbNav = new Set(['overview','syllabus','notes','revision','planner','mock
 const allGroups = [...SEED.topics,...supplementalTopics];
 const baseMicros = Object.fromEntries(allGroups.flatMap(g=>g.micros.map(m=>[m.id,{...m,group:g.id}])));
 const library = SEED.library;
+const browserStorage = globalThis.studyAtlasStorage;
 const basePlaces = [...SEED.map.locations,...extraPlaces].map(([title,category,region,lat,lon,body],i)=>({id:'place-'+i,title,category,region,lat,lon,body}));
 const placeById = Object.fromEntries(basePlaces.map(x=>[x.id,x]));
 const questionById = Object.fromEntries(SEED.pyq.questions.map(x=>[x.id,x]));
@@ -130,6 +131,7 @@ function showToast(message) {
  toastTimer=setTimeout(()=>{$('toast').textContent='';},4100);
 }
 async function api(path,options={},p=project) {
+ if (browserStorage) return browserStorage.request(path,options,p);
  const response=await fetch('/api/'+p+'/'+path,options);
  if (!response.ok) {
    const result=await response.json().catch(()=>({}));
@@ -179,7 +181,7 @@ async function flush() {
  finally {sending=false;syncIndicator();}
 }
 function syncIndicator() {
- $('sync').innerHTML=saveError ? '<button type="button"'+attrs('retry-save')+'>Retry save</button>' : loadError ? 'Storage unavailable' : loaded ? icon(sending||pending.length?'clock':'cloud')+'<span>'+(sending||pending.length?'Saving…':'Private workspace')+'</span>' : 'Opening…';
+ $('sync').innerHTML=saveError ? '<button type="button"'+attrs('retry-save')+'>Retry save</button>' : loadError ? 'Storage unavailable' : loaded ? icon(sending||pending.length?'clock':'cloud')+'<span>'+(sending||pending.length?'Saving…':browserStorage?'Saved in this browser':'Private workspace')+'</span>' : 'Opening…';
 }
 function navTo(next,p=project,config={}) {
  if (p==='rrb'&&!rrbNav.has(next)) next='overview';
@@ -200,7 +202,7 @@ function fromHash() {
  return [nextProject,nextView];
 }
 function renderNav() {
- $('sidebar').innerHTML='<button type="button" class="brand"'+attrs('nav','overview')+'><span class="brand-icon">'+icon(project==='upsc'?'compass':'train')+'</span><span><strong>'+e(overviewTitle())+'</strong><small>'+e(project==='upsc'?'Study Atlas':'NTPC study tracker')+'</small></span></button><nav>'+nav.map(([heading,entries])=>'<div class="nav-label">'+heading+'</div>'+entries.filter(([k])=>project==='upsc'||rrbNav.has(k)).map(([key,label,glyph])=>'<button type="button" class="nav-link'+(view===key?' active':'')+'"'+(view===key?' aria-current="page"':'')+attrs('nav',key)+'>'+icon(glyph)+e(project==='rrb'&&key==='syllabus'?'Syllabus':label)+'</button>').join('')).join('')+'</nav><div class="nav-bottom"><div class="nav-label">Switch workspace</div><button type="button" class="project-button"'+attrs('project',project==='upsc'?'rrb':'upsc')+'><span class="project-symbol">'+icon(project==='upsc'?'train':'compass')+'</span><span><strong>'+e(project==='upsc'?'RRB Graduate':'UPSC 2027')+'</strong><small>'+e(project==='upsc'?'Separate workspace':'Primary workspace')+'</small></span>'+icon('switch')+'</button><div class="profile"><span class="avatar">MJR</span><span>Janaki Ram<small>Personal study space</small></span></div></div>';
+ $('sidebar').innerHTML='<button type="button" class="brand"'+attrs('nav','overview')+'><span class="brand-icon">'+icon(project==='upsc'?'compass':'train')+'</span><span><strong>'+e(overviewTitle())+'</strong><small>'+e(project==='upsc'?'Study Atlas':'NTPC study tracker')+'</small></span></button><nav>'+nav.map(([heading,entries])=>'<div class="nav-label">'+heading+'</div>'+entries.filter(([k])=>project==='upsc'||rrbNav.has(k)).map(([key,label,glyph])=>'<button type="button" class="nav-link'+(view===key?' active':'')+'"'+(view===key?' aria-current="page"':'')+attrs('nav',key)+'>'+icon(glyph)+e(project==='rrb'&&key==='syllabus'?'Syllabus':label)+'</button>').join('')).join('')+'</nav><div class="nav-bottom"><div class="nav-label">Switch workspace</div><button type="button" class="project-button"'+attrs('project',project==='upsc'?'rrb':'upsc')+'><span class="project-symbol">'+icon(project==='upsc'?'train':'compass')+'</span><span><strong>'+e(project==='upsc'?'RRB Graduate':'UPSC 2027')+'</strong><small>'+e(project==='upsc'?'Separate workspace':'Primary workspace')+'</small></span>'+icon('switch')+'</button><div class="profile"><span class="avatar">'+(browserStorage?'SA':'MJR')+'</span><span>'+(browserStorage?'Study Atlas<small>Records saved in this browser</small>':'Janaki Ram<small>Personal study space</small>')+'</span></div></div>';
  $('breadcrumb').innerHTML='<span>'+e(overviewTitle())+' &nbsp;/&nbsp; </span><b>'+e(pageNames[view])+'</b>';
 }
 function stats() {
@@ -244,7 +246,7 @@ function overview() {
  (plan.length?plan.slice(0,5).map(taskRow).join(''):empty('No tasks scheduled','Add a session for today.',btn('Open planner','nav','planner',{cls:'small'}),'calendar'))+'</section><section class="panel">'+panelHead('Revision queue','Notes scheduled for review',btn('Open revision','nav','revision',{cls:'small ghost'}))+
  (upcoming.length?upcoming.map(n=>'<div class="listline"><div class="line-main"><span class="mini-icon">'+icon('layers')+'</span><div><strong>'+linkButton(n.title,'read-note',n.id)+'</strong><small>'+e(dateLabel(n.due))+'</small></div></div></div>').join(''):empty('Nothing due today','Set a review date on a note to add it here.','','layers'))+
  '</section></div></div>'+
- (primary?'<div class="dash-grid"><section class="panel">'+panelHead('Study resources','Your linked files and past-question analysis')+'<div class="listline"><div class="line-main"><span class="mini-icon">'+icon('folder')+'</span><div><strong>'+linkButton('Notes & files','nav','notes')+'</strong><small>'+library.length+' linked Library files</small></div></div></div><div class="listline"><div class="line-main"><span class="mini-icon">'+icon('question')+'</span><div><strong>'+linkButton('PYQ analysis','nav','pyq')+'</strong><small>'+SEED.pyq.questions.length+' imported questions and demand summaries</small></div></div></div></section><section class="panel">'+panelHead('Map practice','Explore places and try Prelims-style questions',btn('Open atlas','nav','atlas',{cls:'small'}))+'<p class="muted">Search countries, major cities, rivers, mountain ranges, strategic locations and organisations.</p></section></div>':'');
+ (primary?'<div class="dash-grid"><section class="panel">'+panelHead('Study resources','Your linked files and past-question analysis')+'<div class="listline"><div class="line-main"><span class="mini-icon">'+icon('folder')+'</span><div><strong>'+linkButton('Notes & files','nav','notes')+'</strong><small>'+(browserStorage?'Notes and uploads saved on this device':library.length+' linked Library files')+'</small></div></div></div><div class="listline"><div class="line-main"><span class="mini-icon">'+icon('question')+'</span><div><strong>'+linkButton('PYQ analysis','nav','pyq')+'</strong><small>'+SEED.pyq.questions.length+' imported questions and demand summaries</small></div></div></div></section><section class="panel">'+panelHead('Map practice','Explore places and try Prelims-style questions',btn('Open atlas','nav','atlas',{cls:'small'}))+'<p class="muted">Search countries, major cities, rivers, mountain ranges, strategic locations and organisations.</p></section></div>':'');
 }
 function syllabus() {
  const shared=filters.mode==='shared';
@@ -290,17 +292,20 @@ function filesView() {
  const files=active([...uploads,...links,...extra]).filter(x=>(!filters.origin||x.origin===filters.origin)&&
    includes(filters.q,x.title,x.name,x.paper,x.tags,topicName(x.topic)));
  const pages=paged(files,20);
- return '<div class="uploadzone"><div><strong>Upload study material</strong><p>Private file storage · up to 25 MB per file</p></div><div class="row-actions">'+btn('Upload file','upload',null,{cls:'primary small',glyph:'upload'})+btn('Add link','edit','files',{cls:'small',glyph:'link'})+'</div><input type="file" id="upload-input" multiple hidden></div>'+
+ return '<div class="uploadzone"><div><strong>Upload study material</strong><p>'+(browserStorage?'Stored in this browser':'Private file storage')+' · up to 25 MB per file</p></div><div class="row-actions">'+btn('Upload file','upload',null,{cls:'primary small',glyph:'upload'})+btn('Add link','edit','files',{cls:'small',glyph:'link'})+'</div><input type="file" id="upload-input" multiple hidden></div>'+
  '<div class="filters">'+textField('q','Search files and tags…',filters.q)+filterSelect('origin','File source',[['','All sources'],'ChatGPT Library','Upload','Web link'],filters.origin)+'</div>'+
  (filesError?'<p class="form-error" role="status">'+e(filesError)+' '+linkButton('Retry','reload')+'</p>':'')+
  '<p class="summary">'+files.length+' files or links</p><div class="stack">'+(pages.items.map(f=>{
-   const url=f.origin==='Upload'?'/api/'+project+'/files/'+encodeURIComponent(f.id):safeUrl(f.url);
-   return '<article class="section-card text-row"><span class="mini-icon">'+icon(f.origin==='Upload'?'folder':'link')+'</span><div class="row-content"><h3>'+e(f.title||f.name)+'</h3><p>'+e([f.origin,size(f.size),f.paper,topicName(f.topic),f.tags].filter(Boolean).join(' · '))+'</p></div><div class="row-actions">'+(url?'<a class="btn small" href="'+e(url)+'"'+(f.origin==='Upload'?' download':' target="_blank" rel="noopener noreferrer"')+'>'+icon(f.origin==='Upload'?'download':'link')+(f.origin==='Upload'?'Download':'Open')+'</a>':'')+ibtn('Edit file details','pen','edit','files',f.id)+'</div></article>';
+   const upload=f.origin==='Upload';
+   const url=upload?'/api/'+project+'/files/'+encodeURIComponent(f.id):safeUrl(f.url);
+   const open=upload&&browserStorage?btn('Download','download-upload',f.id,{cls:'small',glyph:'download'})
+      :url?'<a class="btn small" href="'+e(url)+'"'+(upload?' download':' target="_blank" rel="noopener noreferrer"')+'>'+icon(upload?'download':'link')+(upload?'Download':'Open')+'</a>':'';
+   return '<article class="section-card text-row"><span class="mini-icon">'+icon(f.origin==='Upload'?'folder':'link')+'</span><div class="row-content"><h3>'+e(f.title||f.name)+'</h3><p>'+e([f.origin,size(f.size),f.paper,topicName(f.topic),f.tags].filter(Boolean).join(' · '))+'</p></div><div class="row-actions">'+open+ibtn('Edit file details','pen','edit','files',f.id)+'</div></article>';
  }).join('')||empty('No matching files','Upload a file or link a resource.','','folder'))+'</div>'+pages.controls;
 }
 function notesView() {
  const files=filters.tab==='files';
- return pageHead('Notes & files','Keep study notes, uploads and links together.',btn(files?'Add link':'Add note','edit',files?'files':'notes',{cls:'primary',glyph:'plus'}))+
+ return pageHead('Notes & files',browserStorage?'Keep notes, files and links in this browser.':'Keep study notes, uploads and links together.',btn(files?'Add link':'Add note','edit',files?'files':'notes',{cls:'primary',glyph:'plus'}))+
  tabstrip([['notes','Notes'],['files','Files & Library']],files?'files':'notes','tab')+
  (files?filesView():'<div class="filters">'+textField('q','Search notes…',filters.q)+filterSelect('paper','Paper',[['','All papers'],...papers()],filters.paper)+'</div>'+
  noteCards(noteList().filter(n=>includes(filters.q,n.title,n.takeaway,n.l1,n.l2,n.l3,n.paper,topicName(n.topic))&&(!filters.paper||n.paper===filters.paper))));
@@ -461,7 +466,7 @@ function render(focus) {
  renderNav();
  syncIndicator();
  $('content').innerHTML=loadError
-  ?pageHead(overviewTitle(),'Your private study workspace')+empty('Could not open your workspace',loadError,btn('Retry','reload',null,{cls:'small'}))
+  ?pageHead(overviewTitle(),browserStorage?'Your study workspace in this browser':'Your private study workspace')+empty('Could not open your workspace',loadError,btn('Retry','reload',null,{cls:'small'}))
   :views[view]();
  bindFilterFocus(focus);
 }
@@ -774,6 +779,7 @@ const actions={
    const entry=id();
    save('quizLog',entry,{id:entry,date:today(),question:key,selected:quizSelection,correct:quizSelection===q.answer},'');
  },
+ 'download-upload':async (key)=>{try{await browserStorage.download(project,key);}catch(error){showToast(error.message);}},
  upload:()=>$('upload-input')?.click(),close:closeModal,reload:fetchWorkspace,'retry-save':flush
 };
 document.addEventListener('click',event=>{
