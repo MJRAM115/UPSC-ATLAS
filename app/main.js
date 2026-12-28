@@ -353,6 +353,14 @@ function mocksView() {
  '<div class="stack">'+(pages.items.map(m=>'<article class="section-card text-row"><div class="row-content"><h3>'+linkButton(m.title,'read-record',m.id,'mocks')+'</h3><div class="tagset">'+[m.paper,dateLabel(m.date),m.max?m.score+' / '+m.max+' marks':'',m.attempted&&m.correct!==''?pct(Number(m.correct),Number(m.attempted))+'% accuracy':'',topicName(m.topic)].filter(Boolean).map(x=>tag(x)).join('')+'</div><p>'+e(m.errors||m.body||'')+'</p></div>'+ibtn('Edit mock','pen','edit','mocks',m.id)+'</article>').join('')||
  empty('No mock tests logged','Log a mock to see its score and error review here.',btn('Log mock','edit','mocks',{cls:'small',glyph:'plus'}),'test'))+'</div>'+pages.controls;
 }
+function bluebookPanel() {
+ return '<section class="panel" style="margin-bottom:16px">'+panelHead('Prelims Bluebook · 2014–2025','Series A · 1,200 question positions · 1,190 worked analyses · 2,380 practice prompts')+
+ '<p class="muted">Open the forensic atlas to explore options, traps, memory anchors, solution methods and source-page previews. Ten positions have source material only.</p>'+
+ '<div class="modal-actions"><a class="btn primary small" href="/bluebook/">Open forensic atlas</a>'+
+ '<a class="btn small" href="/bluebook/MJR_UPSC_2014_2025_Forensic_Index_FINAL.csv" download>Download question index</a>'+
+ '<a class="btn small" href="/bluebook/UPSC_2014_2025_Redundancy_Candidates.csv" download>Download recurrence candidates</a>'+
+ '<a class="btn small" href="/bluebook/README_UPSC_Bluebook.txt">Read source notes</a></div></section>';
+}
 function pyqView() {
  const chainMode=project==='upsc'&&filters.tab==='chains';
  const list=chainMode?mergedList('chains',SEED.pyq.chains):mergedList('questions',project==='upsc'?SEED.pyq.questions:[]);
@@ -361,6 +369,7 @@ function pyqView() {
  includes(filters.q,q.id,q.title,q.body,q.paper,q.tags,q.source,q.quality,q.matches,q.analysis,q.refs,topicName(q.topic)));
  const pages=paged(matches,22);
  return pageHead('PYQ analysis','Search past-question entries and keep your analysis and topic links editable.',btn(chainMode?'Add chain':'Add question','edit',chainMode?'chains':'questions',{cls:'primary',glyph:'plus'}))+
+ (project==='upsc'&&browserStorage?bluebookPanel():'')+
  (project==='upsc'?tabstrip([['questions','Questions'],['chains','Repetition chains']],chainMode?'chains':'questions','tab'):'')+
  '<div class="filters">'+textField('q',chainMode?'Search repetition chains…':'Search questions, microtopics or analysis…',filters.q)+
  (chainMode?'':filterSelect('paper','Paper',[['','All papers'],...papers()],filters.paper)+filterSelect('year','Year',[['','All years'],...years],filters.year))+'</div>'+

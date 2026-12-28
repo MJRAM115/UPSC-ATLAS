@@ -1,0 +1,37 @@
+﻿Year 1,Q1,PDF page 1,Year 2,Q2,PDF page 2,Cosine similarity,Review classification,Topic 1,Topic 2
+2014,25,12,2015,39,14,1.000,Repeat: same stem and answer target: Buddha life kingdoms,Buddha life associated kingdoms,Buddha life kingdoms
+2019,90,39,2021,11,7,1.000,Repeat: same stem and answer target: Money multiplier,Money multiplier and banking habit,Money multiplier and banking habit
+2015,91,32,2020,11,7,1.000,Repeat: paraphrased core principle: Parliamentary responsibility,Parliamentary system and LS responsibility,Parliamentary executive responsibility
+2015,98,36,2016,3,3,0.813,"Repeat: same answer target, changed distractor: Persistent budget deficit",Persistent deficit budget reduction,Budget deficit reduction
+2017,38,15,2020,16,7,0.589,Concept family: exact language vs legal effect: Preamble and constitutional meaning,Preamble liberty wording,Preamble legal effect
+2016,1,3,2024,94,22,0.580,Concept family: expanded conditions: Lapsing of bills,Lapsing of bills prorogation dissolution,Bills and dissolution of Lok Sabha
+2015,89,32,2020,12,7,0.571,Repeat: paraphrased same target: Welfare State and DPSP,Welfare State DPSP,Welfare State and Directive Principles
+2019,55,25,2021,84,37,0.526,Concept family: different facets: Forest Rights Act,Bamboo and forest rights,Forest Rights Act national nodal ministry
+2016,37,15,2019,77,35,0.516,Concept family: publisher then indicators: Ease of Doing Business,Ease of Doing Business historical publisher,Ease of Doing Business index indicators
+2020,7,5,2021,94,41,0.481,Repeat: paraphrased definition: Limited constitutional government,Constitutional government as limited government,Meaning of constitutional government
+2024,37,9,2025,41,11,0.392,"Concept family: same energy conversion, new applications: Hydrogen/fuel-cell technology",Hydrogen fuel-cell vehicle tailpipe emissions,Alternative powertrain vehicle classes
+2018,92,39,2021,79,35,0.390,Repeat: same underlying right: Right to privacy,Right to privacy and Article 21,Right to privacy under Article 21
+2018,65,29,2022,77,35,0.385,Distinct target or generic wording overlap; not counted as repeat.,Carbon dioxide fertilization effect,IMO Polar Code
+2020,16,7,2024,75,18,0.376,Distinct target or generic wording overlap; not counted as repeat.,Preamble legal effect,Seventh Schedule allocation
+2018,89,39,2020,34,15,0.376,Concept family: founder versus purpose: Fort William College,Colonial educational institutions and founders,Fort William College purpose
+2016,18,9,2022,77,35,0.375,Distinct target or generic wording overlap; not counted as repeat.,Import cover foreign exchange reserves,IMO Polar Code
+2019,62,29,2025,89,20,0.372,Concept family: statute revisited: Minor mineral governance,Minor minerals State rulemaking,Minor mineral regulation
+2018,65,29,2022,80,35,0.370,Distinct target or generic wording overlap; not counted as repeat.,Carbon dioxide fertilization effect,Greenwashing
+2015,88,32,2018,7,5,0.369,Related non-proliferation treaty vs export-control governance; not same answer target.,NPT recognized nuclear weapon states treaty classification,Nuclear Suppliers Group and NPT membership
+2018,41,19,2025,59,14,0.366,Concept family: shared proposition: Governor immunity,Governor immunity and emoluments,Governor immunity and legislative privilege
+2016,18,9,2022,80,35,0.360,Distinct target or generic wording overlap; not counted as repeat.,Import cover foreign exchange reserves,Greenwashing
+2014,29,14,2015,97,36,0.352,Distinct target or generic wording overlap; not counted as repeat.,Twelfth Five-Year Plan theme,Seed Village Concept
+2015,61,20,2024,75,18,0.352,Distinct target or generic wording overlap; not counted as repeat.,Custodian of Constitution,Seventh Schedule allocation
+2018,96,41,2019,73,33,0.350,Concept family: distinct schemes and institutions: Public banking and inclusion,Public sector bank capital infusion and consolidation,Banks Board Bureau selection role
+2016,1,3,2020,2,3,0.346,Parliament powers and bill procedure overlap; distinct question.,Lapsing of bills prorogation dissolution,Rajya Sabha equal and exclusive powers
+2015,1,2,2016,73,27,0.325,Concept family: distinct schemes and institutions: Public banking and inclusion,Jan-Dhan financial inclusion,PM MUDRA Yojana formal credit
+2014,44,20,2020,31,15,0.320,Distinct target or generic wording overlap; not counted as repeat.,Panchayatana temple architecture,Bodhisattva paramitas
+2015,81,30,2017,94,33,0.319,Concept family: level versus ratio versus steady: Financial and macro trends,Real GDP growth rate vs nominal GDP level,Tax GDP and fiscal deficit trends
+2015,27,10,2023,37,15,0.317,Concept family: House asymmetry: Money Bills and Rajya Sabha,Rajya Sabha Money Bill and budget powers,Finance Bill and Money Bill procedure
+2014,8,4,2015,75,26,0.315,Concept family: historical additions: Classical languages,Classical language status 2014,Classical language status historical Odia
+2015,59,20,2022,73,33,0.312,Concept family: purpose and applied rule: Fifth/Sixth Schedule,Fifth and Sixth Schedules tribal protection,Fifth Schedule land protection
+2015,7,2,2017,7,5,0.311,Concept family: non-justiciability and amendments: Directive Principles,DPSP socio-economic democracy,42nd Amendment Directive Principles
+2021,79,35,2024,76,18,0.309,Repeat: same underlying right: Right to privacy,Right to privacy under Article 21,Right to privacy
+2016,18,9,2018,65,29,0.309,Distinct target or generic wording overlap; not counted as repeat.,Import cover foreign exchange reserves,Carbon dioxide fertilization effect
+2016,72,27,2018,24,13,0.305,Distinct target or generic wording overlap; not counted as repeat.,Belt and Road Initiative country,Two-state solution diplomacy
+2018,32,15,2023,80,33,0.301,Concept family: expanded numerical rules: Presidential electoral college,Presidential election vote values,Presidential election electoral college and vote value

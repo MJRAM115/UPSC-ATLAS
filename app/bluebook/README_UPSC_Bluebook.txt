@@ -1,0 +1,8 @@
+MJR UPSC 2027 — GS-I Forensic Atlas (2014–2025, Series A)
+Open the final HTML in a browser. Offline, it includes source-page previews, the 23-field analysis and eight method entries, option/statement review, practice prompts, year/subject filters, final recurrence and pattern analysis. Search covers all 1,200 positions; results paginate in groups of 50. The CSV index covers all 1,200 positions. The redundancy CSV contains all 36 cross-year lexical candidates under the new documented screen.
+
+Coverage: 1,190 detailed records, 2,380 original practice prompts, 10 positions retained as source-only (no worked technical solution), zero structural drafts. Eight officially dropped positions are retained for educational analysis, excluded from scoring. Reference quality varies; some sources are reference leads, not independently verified evidence. Methods and difficulty/priority ratings are study-support heuristics.
+
+Quality check: 1,200 unique year/question identifiers, 100 per year, answer fields match the record's key, 8 methods and 2 practice prompts per eligible record. JavaScript syntax validated. Simulated DOM passed pagination, year/question search, corrected 2015 Q78 answer, source-only filter, source image data and analysed filter. Actual independent browser/device layout not verified.
+
+Redundancy: 36 reviewed concept families, 106 distinct positions; 7 closely repeated answer families, 18 positions, 11 beyond first. 36 lexical candidates, threshold 0.30 with the final stem normalization and TF-IDF method documented in HTML. These are conservative recurrence findings, not exhaustive semantic duplicate rate or forecast.
