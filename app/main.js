@@ -51,7 +51,7 @@ const dashboardPapers = [['Prelims GS I',['Prelims GS I','CSAT']],['Mains GS I',
 const paperColors = ['#2d66d4','#477dd3','#149689','#4b83d1','#7966d0','#ab6f20','#8554b8','#27927e'];
 const categories = ['All','Countries','Cities','Rivers','Mountains','Strategic locations','Organisations'];
 const nav = [
- ['Workspace',[['overview','Overview','home'],['syllabus','Master syllabus','book'],['notes','Notes & files','folder'],['revision','Revision','layers'],['current','Current affairs','news'],['materials','Study materials','layers']]],
+ ['Workspace',[['overview','Overview','home'],['syllabus','Master syllabus','book'],['notes','Notes & files','folder'],['revision','Revision','layers'],['current','Current affairs','news'],['materials','Study materials','layers'],...(SEED.examGuides?.length?[['guides','Exam guides','book']]:[])]],
  ['Practice',[['planner','Study planner','calendar'],['answers','Answer writing','pen'],['mocks','Mock tests','test'],['pyq','PYQ analysis','question'],['atlas','Map atlas','globe']]],
  ['Review',[['progress','Progress','chart']]]
 ];
@@ -239,7 +239,7 @@ function overview() {
  return pageHead('Preparation overview',primary?'Your study plan, syllabus and practice in one place.':'Your RRB NTPC Graduate study plan and practice.', '<span class="date-label">'+icon('calendar')+e(dateLabel(day,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</span>')+
  '<section class="hero">'+(primary?heroMap():'<svg class="hero-map" viewBox="0 0 300 130" aria-hidden="true"><g fill="none" stroke="#8db9f4" opacity=".52"><circle cx="220" cy="65" r="36"/><circle cx="220" cy="65" r="52" stroke-dasharray="3 5"/><path d="M207 51h26v32h-26zm0 14h26m-20 17-7 10m22-10 7 10M168 65h-40m144 0h25"/></g></svg>')+
  '<div class="hero-text"><div class="hero-tag">'+(primary?'Civil Services Examination 2027':'RRB NTPC Graduate')+'</div><h2>'+ (primary?'UPSC 2027 Study Atlas':'RRB Study Workspace') +'</h2><p>'+(primary?'Plan your day, connect topics across papers and keep your revision on track.':'Track mathematics, reasoning and general awareness for CBT 1 and CBT 2.')+'</p><div class="hero-links">'+btn('Open study planner','nav','planner',{glyph:'calendar'})+btn(primary?'Explore syllabus':'View syllabus','nav','syllabus',{glyph:'book',cls:'hero-alt'})+'</div></div></section>'+
- (primary&&browserStorage?bluebookPanel():'')+
+ (primary&&browserStorage?bluebookPanel()+examGuidesPanel():'')+
  '<section class="metrics-grid" aria-label="Study metrics">'+metric('Syllabus completion',pct(s.done,s.micros.length)+'%',s.done+' of '+s.micros.length+' microtopics','target','','syllabus')+metric('Revision due',s.due,s.notes.length+' notes in your workspace','layers','teal','revision')+
  (primary?metric('Answers written',s.answers.filter(a=>a.body?.trim()).length,s.answers.length+' practice entries','pen','purple','answers'):metric('Study tasks',s.tasks.filter(t=>t.done).length,s.tasks.length+' planned sessions','calendar','purple','planner'))+
  metric('Mocks logged',s.mocks.length,s.mocks.length?'View scores and error logs':'Start with your first mock','test','amber','mocks')+'</section>'+
@@ -362,6 +362,19 @@ function bluebookPanel() {
  '<a class="btn small" href="/bluebook/UPSC_2014_2025_Redundancy_Candidates.csv" download>Download recurrence candidates</a>'+
  '<a class="btn small" href="/bluebook/README_UPSC_Bluebook.txt">Read source notes</a></div></section>';
 }
+function guideHref(guide) {return '/exam-guides/'+encodeURIComponent(guide.slug)+'/';}
+function examGuidesPanel() {
+ const guides=SEED.examGuides??[];
+ if(!guides.length)return '';
+ return '<section class="panel exam-guide-panel">'+panelHead('Competitive exam analysis guides','7 supplied guides · 5 exam families · UPSC-first approach',btn('Browse all guides','nav','guides',{cls:'small ghost'}))+
+ '<p class="muted">Open the full study guide, or browse its sections and shared UPSC topics. Updated and earlier editions are kept separate; overlapping question counts are not added together.</p><div class="exam-guide-links">'+guides.map(g=>'<a class="btn small" href="'+guideHref(g)+'">'+icon('book')+e(g.exam+' · '+g.edition)+'</a>').join('')+'</div></section>';
+}
+function examGuidesView() {
+ const guides=SEED.examGuides??[], query=filters.q??'', family=filters.exam??'';
+ const matches=guides.filter(g=>(!family||family===g.exam)&&includes(query,g.title,g.description,g.tags,g.sections.map(s=>s.title)));
+ return pageHead('Competitive exam analysis guides','Seven complete supplied study documents, integrated into your UPSC-first dashboard.')+
+ '<div class="filters">'+textField('q','Search guides, chapters and shared topics…',query)+filterSelect('exam','Exam family',[['','All exam families'],...new Set(guides.map(g=>g.exam))],family)+'</div><p class="summary">'+matches.length+' of '+guides.length+' guides · Separate editions and independent practice records</p><div class="exam-guide-grid">'+(matches.length?matches.map(g=>'<article class="panel exam-guide-card"><div class="tagset">'+tag(g.exam)+tag(g.edition,'muted')+'</div><h2>'+e(g.title)+'</h2><p>'+e(g.description)+'</p><div class="tagset">'+g.tags.map(t=>tag(t,'muted')).join('')+'</div><div class="modal-actions"><a class="btn primary small" href="'+guideHref(g)+'">Open full guide</a></div><details class="exam-guide-sections"'+(query?' open':'')+'><summary>'+g.sections.length+' source sections</summary><ul>'+g.sections.filter(x=>!query||includes(query,g.title,g.tags,x.title)).map(x=>'<li>'+(x.anchor?'<a href="'+guideHref(g)+'#'+encodeURIComponent(x.anchor)+'">'+e(x.title)+'</a>':e(x.title))+'</li>').join('')+'</ul></details><small class="muted">Source: '+e(g.sourceFilename)+'</small></article>').join(''):empty('No matching guides','Try another exam or topic.'))+'</div><p class="summary">The original source classifications, key caveats and historical dates are retained. Public copies omit private names and access links. Two versions of EPFO and SSC CHSL are supplied separately, not double-counted.</p>';
+}
 function pyqView() {
  const chainMode=project==='upsc'&&filters.tab==='chains';
  const list=chainMode?mergedList('chains',SEED.pyq.chains):mergedList('questions',project==='upsc'?SEED.pyq.questions:[]);
@@ -370,7 +383,7 @@ function pyqView() {
  includes(filters.q,q.id,q.title,q.body,q.paper,q.tags,q.source,q.quality,q.matches,q.analysis,q.refs,topicName(q.topic)));
  const pages=paged(matches,22);
  return pageHead('PYQ analysis','Search past-question entries and keep your analysis and topic links editable.',btn(chainMode?'Add chain':'Add question','edit',chainMode?'chains':'questions',{cls:'primary',glyph:'plus'}))+
- (project==='upsc'&&browserStorage?bluebookPanel():'')+
+ (project==='upsc'&&browserStorage?bluebookPanel()+examGuidesPanel():'')+
  (project==='upsc'?tabstrip([['questions','Questions'],['chains','Repetition chains']],chainMode?'chains':'questions','tab'):'')+
  '<div class="filters">'+textField('q',chainMode?'Search repetition chains…':'Search questions, microtopics or analysis…',filters.q)+
  (chainMode?'':filterSelect('paper','Paper',[['','All papers'],...papers()],filters.paper)+filterSelect('year','Year',[['','All years'],...years],filters.year))+'</div>'+
@@ -463,7 +476,7 @@ function mapPractice() {
  '<div class="stat-strip"><span><strong>'+log.length+'</strong> attempts</span><span><strong>'+log.filter(x=>x.correct).length+'</strong> correct</span></div>'+
  (question?'<div class="filters">'+filterSelect('quizQuestion','Choose a map question',list.map((q,i)=>[q.id,(i+1)+'. '+q.title]),question.id)+'</div>':'')+panel;
 }
-const views={overview,syllabus,notes:notesView,revision,current:currentView,planner,answers:answersView,mocks:mocksView,pyq:pyqView,atlas:atlasView,progress:progressView,materials:materialsView};
+const views={overview,syllabus,notes:notesView,revision,current:currentView,planner,answers:answersView,mocks:mocksView,pyq:pyqView,atlas:atlasView,progress:progressView,materials:materialsView,guides:examGuidesView};
 function bindFilterFocus(info) {
  if (!info) return;
  const next=document.querySelector('[data-filter="'+info.key+'"]');

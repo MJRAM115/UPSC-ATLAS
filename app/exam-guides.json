@@ -1,0 +1,772 @@
+[
+  {
+    "slug": "epfo-updated",
+    "title": "UPSC EPFO – Updated master analysis",
+    "exam": "EPFO",
+    "edition": "Latest supplied edition",
+    "description": "7 papers · 820 indexed positions, key provenance and study roadmap",
+    "tags": [
+      "Economy",
+      "Labour law & social security",
+      "Polity & governance",
+      "History",
+      "Quant & English"
+    ],
+    "sections": [
+      {
+        "title": "01 EO/AO · combined recruitment in 2025",
+        "anchor": "s1"
+      },
+      {
+        "title": "02 APFC · separate recruitment in 2026",
+        "anchor": "s2"
+      },
+      {
+        "title": "03 Syllabus and study map",
+        "anchor": "s3"
+      },
+      {
+        "title": "04 What changes between posts?",
+        "anchor": "s4"
+      },
+      {
+        "title": "05 Paper inventory and exclusions",
+        "anchor": "s5"
+      },
+      {
+        "title": "06 Question explorer",
+        "anchor": "s6"
+      },
+      {
+        "title": "07 Frequency by paper and topic",
+        "anchor": "s7"
+      },
+      {
+        "title": "08 Difficulty and time budgets",
+        "anchor": "s8"
+      },
+      {
+        "title": "09 Labour law and social security",
+        "anchor": "s9"
+      },
+      {
+        "title": "10 Constitution and administration",
+        "anchor": "s10"
+      },
+      {
+        "title": "11 Economy and development",
+        "anchor": "s11"
+      },
+      {
+        "title": "12 Accountancy and auditing",
+        "anchor": "s12"
+      },
+      {
+        "title": "13 Insurance",
+        "anchor": "s13"
+      },
+      {
+        "title": "14 History and culture",
+        "anchor": "s14"
+      },
+      {
+        "title": "15 English",
+        "anchor": "s15"
+      },
+      {
+        "title": "16 Mathematics, statistics and reasoning",
+        "anchor": "s16"
+      },
+      {
+        "title": "17 Science and computers",
+        "anchor": "s17"
+      },
+      {
+        "title": "18 Current affairs to static concepts",
+        "anchor": "s18"
+      },
+      {
+        "title": "19 Concept links",
+        "anchor": "s19"
+      },
+      {
+        "title": "20 Dependencies",
+        "anchor": "s20"
+      },
+      {
+        "title": "21 Recurring patterns",
+        "anchor": "s21"
+      },
+      {
+        "title": "22 Priority by post",
+        "anchor": "s22"
+      },
+      {
+        "title": "23 Depth and exit tests",
+        "anchor": "s23"
+      },
+      {
+        "title": "24 Study order",
+        "anchor": "s24"
+      },
+      {
+        "title": "25 EO/AO practice",
+        "anchor": "s25"
+      },
+      {
+        "title": "26 APFC practice",
+        "anchor": "s26"
+      },
+      {
+        "title": "27 One plan for both",
+        "anchor": "s27"
+      },
+      {
+        "title": "28 Daily planner",
+        "anchor": "s28"
+      },
+      {
+        "title": "29 Mocks, revision and cut-offs",
+        "anchor": "s29"
+      },
+      {
+        "title": "30 Interview practice",
+        "anchor": "s30"
+      },
+      {
+        "title": "31 Readiness checklist",
+        "anchor": "s31"
+      }
+    ],
+    "sourceFilename": "EPFO_Master_Analysis_Updated(2).html",
+    "sha256": "6c10b977f580c49a975c7ab92aba62c08c0d4495f02a851cc4e4662b6fb265fd",
+    "bytes": 18127614,
+    "segments": 1,
+    "sharedImages": true
+  },
+  {
+    "slug": "epfo-original",
+    "title": "UPSC EPFO – Original master analysis",
+    "exam": "EPFO",
+    "edition": "Earlier edition",
+    "description": "5 papers · 580 positions; preserved for comparison",
+    "tags": [
+      "Economy",
+      "Labour law & social security",
+      "Polity & governance",
+      "History",
+      "Quant & English"
+    ],
+    "sections": [
+      {
+        "title": "01 EO/AO · combined recruitment in 2025",
+        "anchor": "s1"
+      },
+      {
+        "title": "02 APFC · separate recruitment in 2026",
+        "anchor": "s2"
+      },
+      {
+        "title": "03 Syllabus and study map",
+        "anchor": "s3"
+      },
+      {
+        "title": "04 What changes between posts?",
+        "anchor": "s4"
+      },
+      {
+        "title": "05 Paper inventory and exclusions",
+        "anchor": "s5"
+      },
+      {
+        "title": "06 Question explorer",
+        "anchor": "s6"
+      },
+      {
+        "title": "07 Frequency by paper and topic",
+        "anchor": "s7"
+      },
+      {
+        "title": "08 Difficulty and time budgets",
+        "anchor": "s8"
+      },
+      {
+        "title": "09 Labour law and social security",
+        "anchor": "s9"
+      },
+      {
+        "title": "10 Constitution and administration",
+        "anchor": "s10"
+      },
+      {
+        "title": "11 Economy and development",
+        "anchor": "s11"
+      },
+      {
+        "title": "12 Accountancy and auditing",
+        "anchor": "s12"
+      },
+      {
+        "title": "13 Insurance",
+        "anchor": "s13"
+      },
+      {
+        "title": "14 History and culture",
+        "anchor": "s14"
+      },
+      {
+        "title": "15 English",
+        "anchor": "s15"
+      },
+      {
+        "title": "16 Mathematics, statistics and reasoning",
+        "anchor": "s16"
+      },
+      {
+        "title": "17 Science and computers",
+        "anchor": "s17"
+      },
+      {
+        "title": "18 Current affairs to static concepts",
+        "anchor": "s18"
+      },
+      {
+        "title": "19 Concept links",
+        "anchor": "s19"
+      },
+      {
+        "title": "20 Dependencies",
+        "anchor": "s20"
+      },
+      {
+        "title": "21 Recurring patterns",
+        "anchor": "s21"
+      },
+      {
+        "title": "22 Priority by post",
+        "anchor": "s22"
+      },
+      {
+        "title": "23 Depth and exit tests",
+        "anchor": "s23"
+      },
+      {
+        "title": "24 Study order",
+        "anchor": "s24"
+      },
+      {
+        "title": "25 EO/AO practice",
+        "anchor": "s25"
+      },
+      {
+        "title": "26 APFC practice",
+        "anchor": "s26"
+      },
+      {
+        "title": "27 One plan for both",
+        "anchor": "s27"
+      },
+      {
+        "title": "28 Daily planner",
+        "anchor": "s28"
+      },
+      {
+        "title": "29 Mocks, revision and cut-offs",
+        "anchor": "s29"
+      },
+      {
+        "title": "30 Interview practice",
+        "anchor": "s30"
+      },
+      {
+        "title": "31 Readiness checklist",
+        "anchor": "s31"
+      }
+    ],
+    "sourceFilename": "EPFO_Master_Analysis(3).html",
+    "sha256": "e83169e3504149d81643172174398a8aacf307b7b361e0e914ebfbb33c9dfef3",
+    "bytes": 17988107,
+    "segments": 1,
+    "sharedImages": true
+  },
+  {
+    "slug": "ssc-cgl",
+    "title": "SSC CGL – Master analysis",
+    "exam": "SSC CGL",
+    "edition": "Master guide",
+    "description": "Tier I, Tier II, specialist papers, question index and mock tracker",
+    "tags": [
+      "Quant & reasoning",
+      "English",
+      "General awareness",
+      "Economy",
+      "Computer knowledge"
+    ],
+    "sections": [
+      {
+        "title": "01 · What was carried forward",
+        "anchor": "h1"
+      },
+      {
+        "title": "02 · Official 2026 facts and the 2027 boundary",
+        "anchor": "h2"
+      },
+      {
+        "title": "03 · Tier I, Paper I and specialist selection",
+        "anchor": "h3"
+      },
+      {
+        "title": "04 · Post choices for a B.Tech CSE (Data Science) student",
+        "anchor": "h4"
+      },
+      {
+        "title": "05 · Tier I syllabus tree",
+        "anchor": "h5"
+      },
+      {
+        "title": "06 · Tier II Paper I syllabus tree",
+        "anchor": "h6"
+      },
+      {
+        "title": "07 · Quant: core formulas and common traps",
+        "anchor": "h7"
+      },
+      {
+        "title": "08 · Reasoning: identify the model before solving",
+        "anchor": "h8"
+      },
+      {
+        "title": "09 · English: one grammar system across both tiers",
+        "anchor": "h9"
+      },
+      {
+        "title": "10 · General Awareness: static core and dated facts",
+        "anchor": "h10"
+      },
+      {
+        "title": "11 · Computer Knowledge and DEST",
+        "anchor": "h11"
+      },
+      {
+        "title": "12 · Statistics Paper II: specialist hierarchy",
+        "anchor": "h12"
+      },
+      {
+        "title": "13 · Finance and Economics Paper III: specialist hierarchy",
+        "anchor": "h13"
+      },
+      {
+        "title": "14 · Paper register and duplicate policy",
+        "anchor": "h14"
+      },
+      {
+        "title": "15 · Searchable question index",
+        "anchor": "h15"
+      },
+      {
+        "title": "16 · Frequency: compare like with like",
+        "anchor": "h16"
+      },
+      {
+        "title": "17 · Difficulty and priority rules",
+        "anchor": "h17"
+      },
+      {
+        "title": "18 · Recurring methods and topic interlinkage",
+        "anchor": "h18"
+      },
+      {
+        "title": "19 · Preparation resources: use a short stack",
+        "anchor": "h19"
+      },
+      {
+        "title": "20 · Speed, accuracy and negative marking",
+        "anchor": "h20"
+      },
+      {
+        "title": "21 · Mock tracker and score calculator",
+        "anchor": "h21"
+      },
+      {
+        "title": "22 · 3-, 6-, 9- and 12-month plans",
+        "anchor": "h22"
+      },
+      {
+        "title": "23 · Revision and retention",
+        "anchor": "h23"
+      },
+      {
+        "title": "24 · Your UPSC-first roadmap",
+        "anchor": "h24"
+      },
+      {
+        "title": "25 · Coverage and validation",
+        "anchor": "h25"
+      }
+    ],
+    "sourceFilename": "SSC_CGL_Master_Analysis(2).html",
+    "sha256": "69c1285e3eb42f022c2b0f18771b65f5639a335adb769907c7b6591bea783a23",
+    "bytes": 366917,
+    "segments": 1
+  },
+  {
+    "slug": "ssc-chsl",
+    "title": "SSC CHSL – Master analysis",
+    "exam": "SSC CHSL",
+    "edition": "Master guide",
+    "description": "Official exam-pattern reference, question mapping, priorities and revision",
+    "tags": [
+      "Quant & reasoning",
+      "English",
+      "General awareness"
+    ],
+    "sections": [
+      {
+        "title": "1 Official exam pattern",
+        "anchor": "s1"
+      },
+      {
+        "title": "2 Hierarchical syllabus",
+        "anchor": "s2"
+      },
+      {
+        "title": "3 Syllabus and question mapping",
+        "anchor": "s3"
+      },
+      {
+        "title": "4 Subject analysis",
+        "anchor": "s4"
+      },
+      {
+        "title": "5 Topic frequencies",
+        "anchor": "s5"
+      },
+      {
+        "title": "6 Year and shift trends",
+        "anchor": "s6"
+      },
+      {
+        "title": "7 Question patterns",
+        "anchor": "s7"
+      },
+      {
+        "title": "8 Repetition and models",
+        "anchor": "s8"
+      },
+      {
+        "title": "9 Interlinkage map",
+        "anchor": "s9"
+      },
+      {
+        "title": "10 Foundation dependencies",
+        "anchor": "s10"
+      },
+      {
+        "title": "11 Preparation depth",
+        "anchor": "s11"
+      },
+      {
+        "title": "12 Priority ranking",
+        "anchor": "s12"
+      },
+      {
+        "title": "13 Low-frequency essentials",
+        "anchor": "s13"
+      },
+      {
+        "title": "14 Efficient study order",
+        "anchor": "s14"
+      },
+      {
+        "title": "15 30 / 60 / 90 days",
+        "anchor": "s15"
+      },
+      {
+        "title": "16 Revision and mocks",
+        "anchor": "s16"
+      },
+      {
+        "title": "17 Final checklist",
+        "anchor": "s17"
+      }
+    ],
+    "sourceFilename": "SSC_CHSL_Master_Analysis(2).html",
+    "sha256": "0c9e9a8082afa3c10592901d66470aafbdb94dbd9824c6cfe65187b373acc0ff",
+    "bytes": 629453,
+    "segments": 1
+  },
+  {
+    "slug": "chsl-evidence",
+    "title": "SSC CHSL – Evidence & practice",
+    "exam": "SSC CHSL",
+    "edition": "Companion guide",
+    "description": "Separate evidence-and-practice edition; overlaps with the master guide",
+    "tags": [
+      "Quant & reasoning",
+      "English",
+      "General awareness"
+    ],
+    "sections": [
+      {
+        "title": "1 Official exam pattern",
+        "anchor": null
+      },
+      {
+        "title": "2 Hierarchical syllabus",
+        "anchor": null
+      },
+      {
+        "title": "3 Syllabus and question mapping",
+        "anchor": null
+      },
+      {
+        "title": "4 Subject analysis",
+        "anchor": null
+      },
+      {
+        "title": "5 Topic frequencies",
+        "anchor": null
+      },
+      {
+        "title": "6 Year and shift trends",
+        "anchor": null
+      },
+      {
+        "title": "7 Question patterns",
+        "anchor": null
+      },
+      {
+        "title": "8 Repetition and models",
+        "anchor": null
+      },
+      {
+        "title": "9 Interlinkage map",
+        "anchor": null
+      },
+      {
+        "title": "10 Foundation dependencies",
+        "anchor": null
+      },
+      {
+        "title": "11 Preparation depth",
+        "anchor": null
+      },
+      {
+        "title": "12 Priority ranking",
+        "anchor": null
+      },
+      {
+        "title": "13 Low-frequency essentials",
+        "anchor": null
+      },
+      {
+        "title": "14 Efficient study order",
+        "anchor": null
+      },
+      {
+        "title": "15 30 / 60 / 90 days",
+        "anchor": null
+      },
+      {
+        "title": "16 Revision and mocks",
+        "anchor": null
+      },
+      {
+        "title": "17 Final checklist",
+        "anchor": null
+      }
+    ],
+    "sourceFilename": "CHSL(2).html",
+    "sha256": "f365e6d0febaf0c3d9c0c2fa80dade107138a82a16b7979ecdb503f6f4ad1b9f",
+    "bytes": 622279,
+    "segments": 1
+  },
+  {
+    "slug": "ib-acio",
+    "title": "IB ACIO Grade-II/Executive – Master analysis",
+    "exam": "IB ACIO",
+    "edition": "Master guide",
+    "description": "Dated shift analysis, searchable PYQ cues, descriptive practice and mock tracker",
+    "tags": [
+      "Current affairs",
+      "Polity & governance",
+      "History",
+      "Quant & reasoning",
+      "English"
+    ],
+    "sections": [
+      {
+        "title": "01 / Start here",
+        "anchor": "brief"
+      },
+      {
+        "title": "02 / Examination rules and eligibility",
+        "anchor": "official"
+      },
+      {
+        "title": "03 / Hierarchical preparation map",
+        "anchor": "syllabus"
+      },
+      {
+        "title": "04 / One note, multiple exams",
+        "anchor": "bridge"
+      },
+      {
+        "title": "05 / Past-paper observations",
+        "anchor": "tiers"
+      },
+      {
+        "title": "06 / Topic frequency in the uploaded shifts",
+        "anchor": "freq"
+      },
+      {
+        "title": "07 / Searchable PYQ index",
+        "anchor": "index"
+      },
+      {
+        "title": "08 / Three-level practice system",
+        "anchor": "training"
+      },
+      {
+        "title": "09 / Tier II descriptive lab",
+        "anchor": "writing"
+      },
+      {
+        "title": "10 / Interview preparation",
+        "anchor": "interview"
+      },
+      {
+        "title": "11 / Pick your time horizon",
+        "anchor": "plans"
+      },
+      {
+        "title": "12 / Mock tracker and score calculator",
+        "anchor": "tracker"
+      },
+      {
+        "title": "13 / Sources and revision checklist",
+        "anchor": "resources"
+      },
+      {
+        "title": "14 / Source inventory and verification",
+        "anchor": "audit"
+      }
+    ],
+    "sourceFilename": "IB_ACIO_Master_Analysis(2).html",
+    "sha256": "d884fc258e732a7cc02c313c2d9de6ff4352a6c958f1ad7345042fa6f1a3ab9f",
+    "bytes": 116287,
+    "segments": 1
+  },
+  {
+    "slug": "rbi-grade-b",
+    "title": "RBI Grade B – Master analysis",
+    "exam": "RBI Grade B",
+    "edition": "Master guide",
+    "description": "Phase I and II, ESI, finance & management, interview and study plan",
+    "tags": [
+      "Economy",
+      "Finance & management",
+      "Current affairs",
+      "Quant & reasoning",
+      "English"
+    ],
+    "sections": [
+      {
+        "title": "01 · Exam structure & eligibility",
+        "anchor": "s1"
+      },
+      {
+        "title": "02 · Syllabus and practice map",
+        "anchor": "s2"
+      },
+      {
+        "title": "03 · Source inventory",
+        "anchor": "s3"
+      },
+      {
+        "title": "04 · Year-wise question index",
+        "anchor": "s4"
+      },
+      {
+        "title": "05 · Topic frequencies",
+        "anchor": "s5"
+      },
+      {
+        "title": "06 · Phase I · where practice pays",
+        "anchor": "s6"
+      },
+      {
+        "title": "07 · Economic and Social Issues",
+        "anchor": "s7"
+      },
+      {
+        "title": "08 · Finance · mechanisms and calculations",
+        "anchor": "s8"
+      },
+      {
+        "title": "09 · Management · from theory to decisions",
+        "anchor": "s9"
+      },
+      {
+        "title": "10 · Descriptive English and written answers",
+        "anchor": "s10"
+      },
+      {
+        "title": "11 · Conceptual interlinkages",
+        "anchor": "s11"
+      },
+      {
+        "title": "12 · Static concepts and current affairs",
+        "anchor": "s12"
+      },
+      {
+        "title": "13 · Report reading list",
+        "anchor": "s13"
+      },
+      {
+        "title": "14 · Recurring concepts and question models",
+        "anchor": "s14"
+      },
+      {
+        "title": "15 · Difficulty and practice load",
+        "anchor": "s15"
+      },
+      {
+        "title": "16 · Preparation depth",
+        "anchor": "s16"
+      },
+      {
+        "title": "17 · Topic priorities",
+        "anchor": "s17"
+      },
+      {
+        "title": "18 · Learning sequence",
+        "anchor": "s18"
+      },
+      {
+        "title": "19 · Integrated UPSC and RBI routine",
+        "anchor": "s19"
+      },
+      {
+        "title": "20 · 30, 60, 90 and 180 days",
+        "anchor": "s20"
+      },
+      {
+        "title": "21 · Cut-offs, mock tests and revision",
+        "anchor": "s21"
+      },
+      {
+        "title": "22 · Interview practice",
+        "anchor": "s22"
+      },
+      {
+        "title": "23 · UPSC-first learner · preparation checklist",
+        "anchor": "s23"
+      }
+    ],
+    "sourceFilename": "RBI_Grade_B_Master_Analysis(2).html",
+    "sha256": "d0022d2ebe00f557a0f3e965a7865781a765588986c0843a6c816e01994319dd",
+    "bytes": 695480,
+    "segments": 1
+  }
+]
